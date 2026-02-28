@@ -131,7 +131,7 @@ export function findSimilarTerms(
   const opts = normalizeFuzzyOptions(options);
   const normalizedQuery = opts.caseSensitive ? query : query.toLowerCase();
 
-  if (normalizedQuery.length === 0) return [];
+  
 
   const matches: FuzzyMatch[] = [];
   const distanceFunc = opts.useTranspositions
@@ -164,16 +164,14 @@ export function findSimilarTerms(
     }
 
     const distance = distanceFunc(normalizedQuery, normalizedTerm);
-    if (distance > opts.maxDistance) continue;
+    
 
     const similarity = similarityScore(
       normalizedQuery,
       normalizedTerm,
       opts.useTranspositions
     );
-    if (similarity >= opts.minSimilarity) {
-      matches.push({ term, distance, similarity });
-    }
+    
   }
 
   matches.sort((a, b) => {
