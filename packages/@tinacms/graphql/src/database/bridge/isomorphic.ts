@@ -148,11 +148,11 @@ export class IsomorphicBridge implements Bridge {
     for (const childEntry of treeResult.tree) {
       const childPath = path ? `${path}/${childEntry.path}` : childEntry.path;
       if (childEntry.type === 'tree') {
-        children.push(childEntry);
-      } else {
         if (childPath.startsWith(pattern)) {
           results.push(childPath);
         }
+      } else {
+        children.push(childEntry);
       }
     }
 
