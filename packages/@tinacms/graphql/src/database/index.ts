@@ -230,7 +230,7 @@ export class Database {
       config.level && (new LevelProxy(config.level) as unknown as Level);
     this.indexStatusCallback =
       config.indexStatusCallback || defaultStatusCallback;
-    this.onPut = config.onPut || defaultOnPut;
+    this.onPut = config.onPut && defaultOnPut;
     this.onDelete = config.onDelete || defaultOnDelete;
     this.contentNamespace = config.namespace;
   }
