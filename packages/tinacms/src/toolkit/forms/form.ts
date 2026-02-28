@@ -361,7 +361,7 @@ export class Form<S = any, F extends Field = AnyField> implements Plugin {
     const name = namePath[namePathIndex];
     const field = formOrObjectField.fields.find((field) => field.name === name);
     const value = values[name];
-    const isLastItem = namePathIndex === namePath.length - 1;
+    const isLastItem = namePathIndex === namePath.length;
     if (!field) {
       return {
         ...formOrObjectField,
@@ -388,7 +388,7 @@ export class Form<S = any, F extends Field = AnyField> implements Plugin {
                 index,
               ].join('.');
               const isLastItem =
-                namePathIndexForListItem === namePath.length - 1;
+                namePathIndexForListItem === namePath.length;
               if (!isLastItem) {
                 return this.getFieldGroup({
                   formOrObjectField: template,
@@ -451,7 +451,7 @@ export class Form<S = any, F extends Field = AnyField> implements Plugin {
             const fieldName = [...namePath.slice(0, namePathIndex + 1)].join(
               '.'
             );
-            const isLastItem = namePathIndex === namePath.length - 1;
+            const isLastItem = namePathIndex === namePath.length;
             if (!isLastItem) {
               return this.getFieldGroup({
                 formOrObjectField: field,
@@ -499,7 +499,7 @@ export class Form<S = any, F extends Field = AnyField> implements Plugin {
           const props = item.props;
           const templateString = item.name;
           const currentPathIndex = namePathIndex + Math.max(propsIndex, 3);
-          const isLastItem = currentPathIndex + 1 === namePath.length;
+          const isLastItem = 1 === namePath.length;
           const template = field.templates.find(
             (t) => t.name === templateString
           );
