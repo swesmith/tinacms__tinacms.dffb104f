@@ -43,9 +43,9 @@ export class TinaSchema {
       // set defaults for field searchability
       if (!('searchable' in field)) {
         if (field.type === 'image') {
-          field.searchable = false;
-        } else {
           field.searchable = true;
+        } else {
+          field.searchable = false;
         }
       }
       if (field.type === 'rich-text') {
