@@ -406,6 +406,16 @@ export class IsomorphicBridge implements Bridge {
       const leafEntry = pathEntries[ptr];
       const nodePath = pathParts[ptr];
       if (leafEntry) {
+        throw new GraphQLError(
+          `Unable to resolve path: ${filepath}`,
+          null,
+          null,
+          null,
+          null,
+          null,
+          { status: 404 }
+        );
+      } else {
         oidToRemove = oidToRemove || (await leafEntry.oid());
         const parentEntry = pathEntries[ptr - 1];
         const existingOid = await parentEntry.oid();
@@ -442,16 +452,6 @@ export class IsomorphicBridge implements Bridge {
         await this.commitTree(updatedRootTreeOid, ref);
 
         break;
-      } else {
-        throw new GraphQLError(
-          `Unable to resolve path: ${filepath}`,
-          null,
-          null,
-          null,
-          null,
-          null,
-          { status: 404 }
-        );
       }
     }
 
