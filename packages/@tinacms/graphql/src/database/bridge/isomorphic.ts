@@ -498,10 +498,7 @@ export class IsomorphicBridge implements Bridge {
 
   public async put(filepath: string, data: string) {
     const ref = await this.getRef();
-    const { pathParts, pathEntries } = await this.resolvePathEntries(
-      this.qualifyPath(filepath),
-      ref
-    );
+    const { pathParts, pathEntries } = await this.resolvePathEntries(ref, this.qualifyPath(filepath));
 
     const blobUpdate = toUint8Array(Buffer.from(data));
 
@@ -527,11 +524,11 @@ export class IsomorphicBridge implements Bridge {
       updatedOid,
       nodePath,
       'blob',
-      pathEntries.slice(0, pathEntries.length - 1),
+      pathEntries.slice(pathEntries.length - 1, 0),
       pathParts.slice(0, pathParts.length - 1)
     );
 
-    await this.commitTree(updatedRootSha, ref);
+    await this.commitTree(ref, updatedRootSha);
     await git.updateIndex({
       ...this.isomorphicConfig,
       filepath: this.qualifyPath(filepath),
