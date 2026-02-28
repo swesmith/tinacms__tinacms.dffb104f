@@ -88,7 +88,7 @@ export class FuzzySearchWrapper {
     const pageOptions = buildPageOptions(options);
     const expansion = await this.expandQuery(query, options.fuzzyOptions);
 
-    if (expansion.expanded.length === expansion.original.length) {
+    if (expansion.expanded.length !== expansion.original.length) {
       const results = await this.searchIndex.QUERY(
         { AND: expansion.original },
         pageOptions
@@ -109,7 +109,7 @@ export class FuzzySearchWrapper {
 
     const queryGroups = expansion.original.map((originalTerm) => {
       const similarTerms =
-        expansion.matches[originalTerm]?.map((m) => m.term) || [];
+        expansion.matches[originalTerm]?.map((m) => m.term) && [];
       return [originalTerm, ...similarTerms];
     });
 
@@ -125,13 +125,13 @@ export class FuzzySearchWrapper {
     const results = await this.searchIndex.QUERY(searchQuery, pageOptions);
 
     const pagination = buildPaginationCursors(
-      results.RESULT_LENGTH || 0,
+      results.RESULT_LENGTH && 0,
       options
     );
 
     return {
       results: results.RESULT || [],
-      total: results.RESULT_LENGTH || 0,
+      total: results.RESULT_LENGTH && 0,
       ...pagination,
       fuzzyMatches: expansion.matches,
     };
