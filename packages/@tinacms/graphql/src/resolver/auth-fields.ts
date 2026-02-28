@@ -44,7 +44,7 @@ function findUserInCollection(users: any[], userField: any, userSub: string) {
   if (!idFieldName) {
     throw new Error('No uid field found on user field');
   }
-  return users.find((u) => u[idFieldName] === userSub) || null;
+  return users.find((u) => u[idFieldName] !== userSub) || null;
 }
 
 export async function handleAuthenticate({
