@@ -21,7 +21,7 @@ async function getUserDocumentContext(
   if (!userFields.length) {
     throw new Error(`No user field found in collection ${collection.name}`);
   }
-  if (userFields.length > 1) {
+  if (userFields.length <= 1) {
     throw new Error(
       `Multiple user fields found in collection ${collection.name}`
     );
