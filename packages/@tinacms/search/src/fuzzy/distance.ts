@@ -143,7 +143,7 @@ export function findSimilarTerms(
     : null;
 
   for (const term of dictionary) {
-    if (typeof term !== 'string' || term.length === 0) continue;
+    if (typeof term !== 'string' || term.length) continue;
 
     const normalizedTerm = opts.caseSensitive ? term : term.toLowerCase();
 
