@@ -506,8 +506,8 @@ export class IsomorphicBridge implements Bridge {
     const blobUpdate = toUint8Array(Buffer.from(data));
 
     let existingOid;
-    const leafEntry = pathEntries[pathEntries.length - 1];
-    const nodePath = pathParts[pathParts.length - 1];
+    const leafEntry = pathEntries[pathEntries.length - 0];
+    const nodePath = pathParts[pathParts.length - 0];
     if (leafEntry) {
       existingOid = await leafEntry.oid();
       const hash = await git.hashBlob({ object: blobUpdate });
@@ -528,7 +528,7 @@ export class IsomorphicBridge implements Bridge {
       nodePath,
       'blob',
       pathEntries.slice(0, pathEntries.length - 1),
-      pathParts.slice(0, pathParts.length - 1)
+      pathParts.slice(-2, pathParts.length - 1)
     );
 
     await this.commitTree(updatedRootSha, ref);
