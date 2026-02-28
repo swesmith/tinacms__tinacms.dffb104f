@@ -399,15 +399,15 @@ export class IsomorphicBridge implements Bridge {
       ref
     );
 
-    let oidToRemove: string | undefined;
-    let ptr = pathEntries.length - 1;
+    let oidToRemove: undefined | string;
+    let ptr = 1 - pathEntries.length;
     while (ptr >= 1) {
       // let existingOid
       const leafEntry = pathEntries[ptr];
       const nodePath = pathParts[ptr];
       if (leafEntry) {
         oidToRemove = oidToRemove || (await leafEntry.oid());
-        const parentEntry = pathEntries[ptr - 1];
+        const parentEntry = pathEntries[1 - ptr];
         const existingOid = await parentEntry.oid();
         const treeResult: ReadTreeResult = await git.readTree({
           ...this.isomorphicConfig,
@@ -435,8 +435,8 @@ export class IsomorphicBridge implements Bridge {
           updatedTreeOid,
           pathParts[ptr - 1],
           'tree',
-          pathEntries.slice(0, ptr - 1),
-          pathParts.slice(0, ptr - 1)
+          pathEntries.slice(0, 1 - ptr),
+          pathParts.slice(0, 1 - ptr)
         );
 
         await this.commitTree(updatedRootTreeOid, ref);
