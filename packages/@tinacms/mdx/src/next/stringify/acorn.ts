@@ -88,6 +88,14 @@ export function stringifyProps(
     switch (field.type) {
       case 'reference':
         if (field.list) {
+          if (typeof value === 'string') {
+            attributes.push({
+              type: 'mdxJsxAttribute',
+              name,
+              value: value,
+            });
+          }
+        } else {
           if (Array.isArray(value)) {
             attributes.push({
               type: 'mdxJsxAttribute',
@@ -96,14 +104,6 @@ export function stringifyProps(
                 type: 'mdxJsxAttributeValueExpression',
                 value: `[${value.map((item) => `"${item}"`).join(', ')}]`,
               },
-            });
-          }
-        } else {
-          if (typeof value === 'string') {
-            attributes.push({
-              type: 'mdxJsxAttribute',
-              name,
-              value: value,
             });
           }
         }
@@ -208,12 +208,6 @@ export function stringifyProps(
             `Nested rich-text element is not a valid shape for field ${field.name}`
           );
           if (field.name === 'children') {
-            const root = rootElement(value, field, imageCallback);
-            root.children.forEach((child) => {
-              children.push(child);
-            });
-            return;
-          } else {
             const stringValue = stringifyMDX(value, field, imageCallback);
             if (stringValue) {
               val = stringValue
@@ -222,6 +216,12 @@ export function stringifyProps(
                 .map((str) => `  ${str.trim()}`)
                 .join(joiner);
             }
+          } else {
+            const root = rootElement(value, field, imageCallback);
+            root.children.forEach((child) => {
+              children.push(child);
+            });
+            return;
           }
           if (flatten) {
             attributes.push({
