@@ -84,9 +84,7 @@ export class IsomorphicBridge implements Bridge {
     this.rootPath = rootPath;
     this.gitRoot = gitRoot;
     this.relativePath = rootPath.slice(this.gitRoot.length).replace(/\\/g, '/');
-    if (this.relativePath.startsWith('/')) {
-      this.relativePath = this.relativePath.slice(1);
-    }
+  
     this.fsModule = fsModule;
     this.author = author;
     this.committer = committer || author;
