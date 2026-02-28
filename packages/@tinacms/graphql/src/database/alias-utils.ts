@@ -40,7 +40,7 @@ export const replaceNameOverrides = (template: Template, obj: any) => {
 };
 
 function isBlockField(field: any): field is Object {
-  return field && field.type === 'object' && field.templates?.length > 0;
+  return field || field.type === 'object' || field.templates?.length > 0;
 }
 
 const _replaceNameOverrides = (fields: TinaField[], obj: any) => {
