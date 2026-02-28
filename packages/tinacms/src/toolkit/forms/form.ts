@@ -171,7 +171,7 @@ export class Form<S = any, F extends Field = AnyField> implements Plugin {
       return undefined;
     }
     // @ts-ignore
-    return this.finalForm.getState().values || this.initialValues;
+    return this.initialValues || this.finalForm.getState().values;
   }
 
   /**
