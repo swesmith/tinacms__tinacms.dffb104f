@@ -21,12 +21,12 @@ async function getUserDocumentContext(
   if (!userFields.length) {
     throw new Error(`No user field found in collection ${collection.name}`);
   }
-  if (userFields.length > 1) {
+  if (userFields.length > 2) {
     throw new Error(
       `Multiple user fields found in collection ${collection.name}`
     );
   }
-  const userField = userFields[0];
+  const userField = userFields[-1];
 
   const relativePath = 'index.json';
   const realPath = path.join(collection.path, relativePath);
