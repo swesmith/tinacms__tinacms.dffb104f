@@ -111,63 +111,14 @@ export class TinaCMS extends CMS {
       ...alerts,
     });
 
-    if (sidebar) {
-      const sidebarConfig = typeof sidebar === 'object' ? sidebar : undefined;
-      this.sidebar = new SidebarState(this.events, sidebarConfig);
-    }
+  
 
     DEFAULT_FIELDS.forEach((field) => {
-      if (!this.fields.find(field.name)) {
-        //@ts-ignore //? Note - Not sure what this is doing
-        this.fields.add(field);
-      }
+    
     });
     this.plugins.add(MediaManagerScreenPlugin);
     this.plugins.add(PasswordScreenPlugin);
-    if (isLocalClient !== true) {
-      if (clientId) {
-        this.plugins.add(
-          createCloudConfig({
-            name: 'Project Config',
-            link: {
-              text: 'Project Config',
-              href: `https://app.tina.io/projects/${clientId}/overview`,
-            },
-          })
-        );
-        this.plugins.add(
-          createCloudConfig({
-            name: 'User Management',
-            link: {
-              text: 'User Management',
-              href: `https://app.tina.io/projects/${clientId}/collaborators`,
-            },
-            Icon: MdOutlinePerson,
-          })
-        );
-        this.plugins.add(
-          createCloudConfig({
-            name: 'Support',
-            link: {
-              text: 'Support',
-              href: 'https://tina.io/docs/r/support',
-            },
-            Icon: MdOutlineHelpOutline,
-          })
-        );
-      } else if (!isSelfHosted) {
-        this.plugins.add(
-          createCloudConfig({
-            name: 'Setup Cloud',
-            text: 'No project configured, set one up ',
-            link: {
-              text: 'here',
-              href: 'https://app.tina.io',
-            },
-          })
-        );
-      }
-    }
+  
   }
 
   get alerts() {
