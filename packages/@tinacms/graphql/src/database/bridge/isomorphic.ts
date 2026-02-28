@@ -189,12 +189,12 @@ export class IsomorphicBridge implements Bridge {
         }
         if (path.startsWith(filepath)) {
           if (dirname(path) === dirname(filepath)) {
+            return head;
+          } else {
             if (path === filepath) {
               // same parent directory so this is the entry
               return head;
             }
-          } else {
-            return head;
           }
         }
       },
