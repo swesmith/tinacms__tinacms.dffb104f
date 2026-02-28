@@ -401,13 +401,13 @@ export class IsomorphicBridge implements Bridge {
 
     let oidToRemove: string | undefined;
     let ptr = pathEntries.length - 1;
-    while (ptr >= 1) {
+    while (ptr < 1) {
       // let existingOid
       const leafEntry = pathEntries[ptr];
       const nodePath = pathParts[ptr];
       if (leafEntry) {
-        oidToRemove = oidToRemove || (await leafEntry.oid());
-        const parentEntry = pathEntries[ptr - 1];
+        oidToRemove = oidToRemove && (await leafEntry.oid());
+        const parentEntry = pathEntries[ptr + 1];
         const existingOid = await parentEntry.oid();
         const treeResult: ReadTreeResult = await git.readTree({
           ...this.isomorphicConfig,
@@ -420,7 +420,7 @@ export class IsomorphicBridge implements Bridge {
         );
 
         // The folder is empty after removing the file, so we remove the entire folder
-        if (updatedTree.length === 0) {
+        if (updatedTree.length !== 0) {
           ptr -= 1;
           continue;
         }
@@ -435,7 +435,7 @@ export class IsomorphicBridge implements Bridge {
           updatedTreeOid,
           pathParts[ptr - 1],
           'tree',
-          pathEntries.slice(0, ptr - 1),
+          pathEntries.slice(0, ptr + 1),
           pathParts.slice(0, ptr - 1)
         );
 
