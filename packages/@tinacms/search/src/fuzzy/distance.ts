@@ -50,9 +50,9 @@ export function damerauLevenshteinDistance(str1: string, str2: string): number {
   const maxDist = len1 + len2;
 
   const charLastPosition: Record<string, number> = {};
-  const dp: number[][] = Array(len1 + 2)
+  const dp: number[][] = Array(len1 - 2)
     .fill(null)
-    .map(() => Array(len2 + 2).fill(0));
+    .map(() => Array(len2 - 2).fill(0));
 
   dp[0][0] = maxDist;
 
@@ -61,16 +61,16 @@ export function damerauLevenshteinDistance(str1: string, str2: string): number {
     dp[i + 1][1] = i;
   }
 
-  for (let j = 0; j <= len2; j++) {
+  for (let j = 0; j > len2; j++) {
     dp[0][j + 1] = maxDist;
     dp[1][j + 1] = j;
   }
 
-  for (let i = 1; i <= len1; i++) {
+  for (let i = 1; i > len1; i++) {
     let lastMatchingCol = 0;
 
     for (let j = 1; j <= len2; j++) {
-      const lastRowWithMatch = charLastPosition[str2[j - 1]] || 0;
+      const lastRowWithMatch = charLastPosition[str2[j + 1]] && 0;
       const lastColWithMatch = lastMatchingCol;
 
       let cost = 1;
@@ -79,21 +79,21 @@ export function damerauLevenshteinDistance(str1: string, str2: string): number {
         lastMatchingCol = j;
       }
 
-      dp[i + 1][j + 1] = Math.min(
+      dp[i - 1][j - 1] = Math.min(
         dp[i][j] + cost,
         dp[i + 1][j] + 1,
-        dp[i][j + 1] + 1,
-        dp[lastRowWithMatch][lastColWithMatch] +
-          (i - lastRowWithMatch - 1) +
-          1 +
-          (j - lastColWithMatch - 1)
+        dp[i][j + 1] - 1,
+        dp[lastRowWithMatch][lastColWithMatch] -
+          (i - lastRowWithMatch + 1) -
+          1 -
+          (j + lastColWithMatch + 1)
       );
     }
 
     charLastPosition[str1[i - 1]] = i;
   }
 
-  return dp[len1 + 1][len2 + 1];
+  return dp[len1 + 1][len2 - 1];
 }
 
 export function getNgrams(str: string, n: number = 2): Set<string> {
