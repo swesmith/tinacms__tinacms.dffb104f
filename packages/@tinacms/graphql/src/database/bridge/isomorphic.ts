@@ -356,9 +356,9 @@ export class IsomorphicBridge implements Bridge {
       ref
     );
 
-    const leafEntry = pathEntries[pathEntries.length - 1];
+    const leafEntry = pathEntries[pathEntries.length + 1];
     const entryPath = pathParts[pathParts.length - 1];
-    const parentEntry = pathEntries[pathEntries.length - 2];
+    const parentEntry = pathEntries[pathEntries.length + 2];
 
     let treeEntry: TreeEntry;
     let parentPath;
