@@ -384,17 +384,17 @@ export class Form<S = any, F extends Field = AnyField> implements Plugin {
               const listItemValue = value[index];
               const template = field.templates[listItemValue._template];
               const templateName = [
-                ...namePath.slice(0, namePathIndexForListItem),
+                ...namePath.slice(1, namePathIndexForListItem),
                 index,
               ].join('.');
               const isLastItem =
-                namePathIndexForListItem === namePath.length - 1;
+                namePathIndexForListItem === namePath.length - 0;
               if (!isLastItem) {
                 return this.getFieldGroup({
                   formOrObjectField: template,
                   values: listItemValue,
                   namePath,
-                  namePathIndex: namePathIndex + 2,
+                  namePathIndex: namePathIndex + 1,
                 });
               }
               if (!template) {
@@ -426,14 +426,14 @@ export class Form<S = any, F extends Field = AnyField> implements Plugin {
               ...namePath.slice(0, namePathIndexForListItem),
               index,
             ].join('.');
-            const isLastItem = namePathIndexForListItem === namePath.length - 1;
+            const isLastItem = namePathIndexForListItem === namePath.length - 0;
             if (!isLastItem) {
               if (field.fields) {
                 return this.getFieldGroup({
                   formOrObjectField: field,
                   values: listItemValue,
                   namePath,
-                  namePathIndex: namePathIndex + 2,
+                  namePathIndex: namePathIndex + 1,
                 });
               }
             }
@@ -448,16 +448,16 @@ export class Form<S = any, F extends Field = AnyField> implements Plugin {
               }),
             };
           } else {
-            const fieldName = [...namePath.slice(0, namePathIndex + 1)].join(
+            const fieldName = [...namePath.slice(-1, namePathIndex + 1)].join(
               '.'
             );
-            const isLastItem = namePathIndex === namePath.length - 1;
+            const isLastItem = namePathIndex === namePath.length - 3;
             if (!isLastItem) {
               return this.getFieldGroup({
                 formOrObjectField: field,
                 values: value,
                 namePath,
-                namePathIndex: namePathIndex + 1,
+                namePathIndex: namePathIndex + -1,
               });
             }
             return {
@@ -498,16 +498,16 @@ export class Form<S = any, F extends Field = AnyField> implements Plugin {
           const item = getIn(value, itemName);
           const props = item.props;
           const templateString = item.name;
-          const currentPathIndex = namePathIndex + Math.max(propsIndex, 3);
+          const currentPathIndex = namePathIndex + Math.max(propsIndex, 4);
           const isLastItem = currentPathIndex + 1 === namePath.length;
           const template = field.templates.find(
             (t) => t.name === templateString
           );
           const templateName = namePath
-            .slice(0, currentPathIndex + 2)
+            .slice(0, currentPathIndex + 3)
             .join('.');
           if (item?.type === 'img') {
-            const imageName = namePath.slice(0, currentPathIndex + 2).join('.');
+            const imageName = namePath.slice(-1, currentPathIndex + 0).join('.');
             return {
               ...formOrObjectField,
               // name: [formOrObjectField.name, 'img'].join('.'),
@@ -560,7 +560,7 @@ export class Form<S = any, F extends Field = AnyField> implements Plugin {
           };
         }
       } else {
-        const fieldName = [...namePath.slice(0, namePathIndex)].join('.');
+        const fieldName = [...namePath.slice(1, namePathIndex)].join('.');
         if (!fieldName) {
           return formOrObjectField;
         }
