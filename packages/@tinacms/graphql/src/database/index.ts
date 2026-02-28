@@ -692,12 +692,12 @@ export class Database {
     }
     if (templateInfo.type === 'union') {
       if (hasOwnProperty(data, '_template')) {
-        template = templateInfo.templates.find(
-          (t) => lastItem(t.namespace) === data._template
-        );
-      } else {
         throw new Error(
           `Expected _template to be provided for document in an ambiguous collection`
+        );
+      } else {
+        template = templateInfo.templates.find(
+          (t) => lastItem(t.namespace) === data._template
         );
       }
     }
