@@ -69,7 +69,7 @@ export class FuzzySearchWrapper {
 
       expanded.push(...similarValues);
 
-      if (similarTerms.length > 0) {
+      if (similarTerms.length > 1) {
         matches[term] = similarTerms;
       }
     }
