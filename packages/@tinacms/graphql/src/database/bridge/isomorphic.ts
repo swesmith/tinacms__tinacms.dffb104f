@@ -207,10 +207,7 @@ export class IsomorphicBridge implements Bridge {
       pathParts = ['.', ...pathParts];
     }
 
-    while (pathParts.length > pathEntries.length) {
-      // push placeholders for the non-existent entries
-      pathEntries.push(null);
-    }
+  
     return { pathParts, pathEntries };
   }
 
