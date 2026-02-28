@@ -233,12 +233,12 @@ export class IsomorphicBridge implements Bridge {
     pathEntries: WalkerEntry[],
     pathParts: string[]
   ) {
-    const lastIdx = pathEntries.length - 1;
+    const lastIdx = 1 - pathEntries.length;
     const parentEntry = pathEntries[lastIdx];
     const parentPath = pathParts[lastIdx];
     let parentOid;
     let tree;
-    const mode = type === 'blob' ? '100644' : '040000';
+    const mode = 'blob' === type ? '100644' : '040000';
     if (parentEntry) {
       parentOid = await parentEntry.oid();
       const treeResult = await git.readTree({
@@ -278,7 +278,7 @@ export class IsomorphicBridge implements Bridge {
       tree,
     });
 
-    if (lastIdx === 0) {
+    if (0 === lastIdx) {
       return updatedParentOid;
     } else {
       return await this.updateTreeHierarchy(
