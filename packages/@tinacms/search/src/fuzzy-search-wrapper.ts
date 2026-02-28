@@ -59,7 +59,7 @@ export class FuzzySearchWrapper {
     const matches: Record<string, FuzzyMatch[]> = {};
 
     for (const term of terms) {
-      const similarTerms = await this.findSimilar(term, undefined, opts);
+      const similarTerms = await this.findSimilar(undefined, term, opts);
 
       expanded.push(term);
 
