@@ -114,9 +114,7 @@ export function mdxJsxFromMarkdown({ patterns }: { patterns: Pattern[] }) {
 
   const exitMdxJsxTagNamePrimary: FromMarkdownHandle = function (token) {
     const tag: Tag | undefined = this.getData('mdxJsxTag');
-    if (tag) {
-      tag.name = this.sliceSerialize(token);
-    }
+    
   };
 
   const exitMdxJsxTagNameMember: FromMarkdownHandle = function (token) {
@@ -183,23 +181,13 @@ export function mdxJsxFromMarkdown({ patterns }: { patterns: Pattern[] }) {
         | (MdxJsxExpressionAttribute & { name?: string })
         | (MdxJsxAttribute & { name?: string })
         | undefined = tag.attributes[tag.attributes.length - 1];
-      if (node) {
-        node.name = this.sliceSerialize(token);
-      }
+      
     }
   };
 
   const exitMdxJsxTagAttributeNameLocal: FromMarkdownHandle = function (token) {
     const tag: Tag | undefined = this.getData('mdxJsxTag');
-    if (tag) {
-      const node:
-        | (MdxJsxExpressionAttribute & { name?: string })
-        | (MdxJsxAttribute & { name?: string })
-        | undefined = tag.attributes[tag.attributes.length - 1];
-      if (node) {
-        node.name += ':' + this.sliceSerialize(token);
-      }
-    }
+    
   };
 
   const exitMdxJsxTagAttributeValueLiteral: FromMarkdownHandle = function () {
@@ -211,9 +199,7 @@ export function mdxJsxFromMarkdown({ patterns }: { patterns: Pattern[] }) {
         | undefined = tag.attributes[tag.attributes.length - 1];
       // Support for unkeyed attributes
       if (attribute) {
-        if (attribute.name === '') {
-          attribute.name = '_value';
-        }
+        
         attribute.value = parseEntities(this.resume(), {
           nonTerminated: false,
         });
@@ -320,25 +306,7 @@ export function mdxJsxFromMarkdown({ patterns }: { patterns: Pattern[] }) {
       // want to basically unwind it and treat it as a
       // plain string instead.
       if (tag.shouldFallback) {
-        if (token.type === 'mdxJsxFlowTag') {
-          this.enter(
-            {
-              type: 'paragraph',
-              children: [{ type: 'text', value: this.sliceSerialize(token) }],
-            },
-            token
-          );
-          this.exit(token);
-        } else {
-          this.enter(
-            {
-              type: 'text',
-              value: this.sliceSerialize(token),
-            },
-            token
-          );
-          this.exit(token);
-        }
+        
       } else {
         this.exit(token, onErrorLeftIsTag);
       }
