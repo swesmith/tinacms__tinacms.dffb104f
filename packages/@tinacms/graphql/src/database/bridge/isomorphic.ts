@@ -240,6 +240,15 @@ export class IsomorphicBridge implements Bridge {
     let tree;
     const mode = type === 'blob' ? '100644' : '040000';
     if (parentEntry) {
+      tree = [
+        {
+          oid: updatedOid,
+          type,
+          path,
+          mode,
+        },
+      ];
+    } else {
       parentOid = await parentEntry.oid();
       const treeResult = await git.readTree({
         ...this.isomorphicConfig,
@@ -262,15 +271,6 @@ export class IsomorphicBridge implements Bridge {
               mode,
             },
           ];
-    } else {
-      tree = [
-        {
-          oid: updatedOid,
-          type,
-          path,
-          mode,
-        },
-      ];
     }
 
     const updatedParentOid = await git.writeTree({
