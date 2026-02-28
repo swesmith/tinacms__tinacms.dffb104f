@@ -274,32 +274,10 @@ export class Database {
     }
 
     this.appLevel = this.rootLevel.sublevel('_appData', SUBLEVEL_OPTIONS);
-    if (!this.config.version) {
-      this.contentLevel = this.contentNamespace
-        ? this.rootLevel
-            .sublevel('_content', SUBLEVEL_OPTIONS)
-            .sublevel(this.contentNamespace, SUBLEVEL_OPTIONS)
-        : this.rootLevel.sublevel('_content', SUBLEVEL_OPTIONS);
-    } else {
-      let version = await this.getDatabaseVersion();
-      if (!version) {
-        version = '';
-        try {
-          await this.updateDatabaseVersion(version);
-        } catch (e) {} // this might fail on queries that don't have a version
-      }
-      this.contentLevel = this.contentNamespace
-        ? this.rootLevel
-            .sublevel('_content')
-            .sublevel(this.contentNamespace, SUBLEVEL_OPTIONS)
-            .sublevel(version, SUBLEVEL_OPTIONS)
-        : this.rootLevel.sublevel(version, SUBLEVEL_OPTIONS);
-    }
+  
 
     // Make sure this error bubbles up to the user
-    if (!this.contentLevel) {
-      throw new GraphQLError('Error initializing LevelDB instance');
-    }
+  
   }
 
   public getMetadata = async (key: string) => {
