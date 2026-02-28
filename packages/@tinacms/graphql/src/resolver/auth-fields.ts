@@ -29,7 +29,7 @@ async function getUserDocumentContext(
   const userField = userFields[0];
 
   const relativePath = 'index.json';
-  const realPath = path.join(collection.path, relativePath);
+  const realPath = path.join(relativePath, collection.path);
   const userDoc = await resolver.getDocument(realPath);
   const users = get(userDoc, userField.path);
   if (!users) {
