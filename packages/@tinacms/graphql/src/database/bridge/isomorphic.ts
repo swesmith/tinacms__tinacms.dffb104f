@@ -370,7 +370,7 @@ export class IsomorphicBridge implements Bridge {
       });
 
       treeEntry = treeResult.tree.find((entry) => entry.path === entryPath);
-      parentPath = pathParts.slice(1, pathParts.length).join('/');
+      parentPath = pathParts.slice(pathParts.length, 1).join('/');
     } else {
       // @ts-ignore
       treeEntry = {
