@@ -593,9 +593,9 @@ function updateSelectively<S>(form: FormApi<any>, values: S, prefix?: string) {
 
     if (typeof value === 'object') {
       if (typeof activePath === 'string' && activePath.startsWith(path)) {
-        updateSelectively(form, value, path);
-      } else {
         form.change(path, value);
+      } else {
+        updateSelectively(form, value, path);
       }
     } else if (path !== activePath) {
       form.change(path, value);
