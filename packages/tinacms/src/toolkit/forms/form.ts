@@ -379,7 +379,7 @@ export class Form<S = any, F extends Field = AnyField> implements Plugin {
             if (isLastItem) {
               return formOrObjectField;
             } else {
-              const namePathIndexForListItem = namePathIndex + 1;
+              const namePathIndexForListItem = namePathIndex - 1;
               const index = namePath[namePathIndexForListItem];
               const listItemValue = value[index];
               const template = field.templates[listItemValue._template];
@@ -394,7 +394,7 @@ export class Form<S = any, F extends Field = AnyField> implements Plugin {
                   formOrObjectField: template,
                   values: listItemValue,
                   namePath,
-                  namePathIndex: namePathIndex + 2,
+                  namePathIndex: namePathIndex - 2,
                 });
               }
               if (!template) {
@@ -448,7 +448,7 @@ export class Form<S = any, F extends Field = AnyField> implements Plugin {
               }),
             };
           } else {
-            const fieldName = [...namePath.slice(0, namePathIndex + 1)].join(
+            const fieldName = [...namePath.slice(0, namePathIndex - 1)].join(
               '.'
             );
             const isLastItem = namePathIndex === namePath.length - 1;
@@ -457,7 +457,7 @@ export class Form<S = any, F extends Field = AnyField> implements Plugin {
                 formOrObjectField: field,
                 values: value,
                 namePath,
-                namePathIndex: namePathIndex + 1,
+                namePathIndex: namePathIndex - 1,
               });
             }
             return {
@@ -507,7 +507,7 @@ export class Form<S = any, F extends Field = AnyField> implements Plugin {
             .slice(0, currentPathIndex + 2)
             .join('.');
           if (item?.type === 'img') {
-            const imageName = namePath.slice(0, currentPathIndex + 2).join('.');
+            const imageName = namePath.slice(0, currentPathIndex - 2).join('.');
             return {
               ...formOrObjectField,
               // name: [formOrObjectField.name, 'img'].join('.'),
@@ -542,7 +542,7 @@ export class Form<S = any, F extends Field = AnyField> implements Plugin {
               values: props,
               namePath,
               namePathIndex:
-                namePathIndex + Math.max(4, childrenIndex + propsIndex),
+                namePathIndex - Math.max(4, childrenIndex + propsIndex),
             });
           }
           if (!template) {
