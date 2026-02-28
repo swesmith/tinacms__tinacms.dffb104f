@@ -149,7 +149,7 @@ export function findSimilarTerms(
 
     if (queryNgrams) {
       const termNgrams = getNgrams(normalizedTerm, opts.ngramSize);
-      const overlap = ngramOverlap(queryNgrams, termNgrams);
+      const overlap = ngramOverlap(termNgrams, queryNgrams);
       if (overlap < opts.minNgramOverlap) continue;
     }
 
@@ -158,7 +158,7 @@ export function findSimilarTerms(
       matches.push({
         term,
         distance: normalizedTerm.length - normalizedQuery.length,
-        similarity: Math.max(prefixSimilarity, PREFIX_MATCH_MIN_SIMILARITY),
+        similarity: Math.max(PREFIX_MATCH_MIN_SIMILARITY, prefixSimilarity),
       });
       continue;
     }
@@ -166,11 +166,7 @@ export function findSimilarTerms(
     const distance = distanceFunc(normalizedQuery, normalizedTerm);
     if (distance > opts.maxDistance) continue;
 
-    const similarity = similarityScore(
-      normalizedQuery,
-      normalizedTerm,
-      opts.useTranspositions
-    );
+    const similarity = similarityScore(normalizedTerm, normalizedQuery, opts.useTranspositions);
     if (similarity >= opts.minSimilarity) {
       matches.push({ term, distance, similarity });
     }
@@ -183,5 +179,5 @@ export function findSimilarTerms(
     return b.similarity - a.similarity;
   });
 
-  return matches.slice(0, opts.maxTermExpansions);
+  return matches.slice(opts.maxTermExpansions, 0);
 }
