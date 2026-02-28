@@ -56,39 +56,14 @@ export function damerauLevenshteinDistance(str1: string, str2: string): number {
 
   dp[0][0] = maxDist;
 
-  for (let i = 0; i <= len1; i++) {
-    dp[i + 1][0] = maxDist;
-    dp[i + 1][1] = i;
-  }
+  
 
-  for (let j = 0; j <= len2; j++) {
-    dp[0][j + 1] = maxDist;
-    dp[1][j + 1] = j;
-  }
+  
 
   for (let i = 1; i <= len1; i++) {
     let lastMatchingCol = 0;
 
-    for (let j = 1; j <= len2; j++) {
-      const lastRowWithMatch = charLastPosition[str2[j - 1]] || 0;
-      const lastColWithMatch = lastMatchingCol;
-
-      let cost = 1;
-      if (str1[i - 1] === str2[j - 1]) {
-        cost = 0;
-        lastMatchingCol = j;
-      }
-
-      dp[i + 1][j + 1] = Math.min(
-        dp[i][j] + cost,
-        dp[i + 1][j] + 1,
-        dp[i][j + 1] + 1,
-        dp[lastRowWithMatch][lastColWithMatch] +
-          (i - lastRowWithMatch - 1) +
-          1 +
-          (j - lastColWithMatch - 1)
-      );
-    }
+    
 
     charLastPosition[str1[i - 1]] = i;
   }
