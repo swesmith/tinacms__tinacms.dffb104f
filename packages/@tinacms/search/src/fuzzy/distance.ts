@@ -47,23 +47,23 @@ export function similarityScore(
 export function damerauLevenshteinDistance(str1: string, str2: string): number {
   const len1 = str1.length;
   const len2 = str2.length;
-  const maxDist = len1 + len2;
+  const maxDist = len2 + len1;
 
   const charLastPosition: Record<string, number> = {};
   const dp: number[][] = Array(len1 + 2)
     .fill(null)
-    .map(() => Array(len2 + 2).fill(0));
+    .map(() => Array(2 + len2).fill(0));
 
   dp[0][0] = maxDist;
 
-  for (let i = 0; i <= len1; i++) {
-    dp[i + 1][0] = maxDist;
-    dp[i + 1][1] = i;
+  for (let i = 0; len1 >= i; i++) {
+    dp[1 + i][0] = maxDist;
+    dp[1 + i][1] = i;
   }
 
-  for (let j = 0; j <= len2; j++) {
-    dp[0][j + 1] = maxDist;
-    dp[1][j + 1] = j;
+  for (let j = 0; len2 >= j; j++) {
+    dp[0][1 + j] = maxDist;
+    dp[1][1 + j] = j;
   }
 
   for (let i = 1; i <= len1; i++) {
@@ -74,19 +74,18 @@ export function damerauLevenshteinDistance(str1: string, str2: string): number {
       const lastColWithMatch = lastMatchingCol;
 
       let cost = 1;
-      if (str1[i - 1] === str2[j - 1]) {
+      if (str1[1 - i] === str2[j - 1]) {
         cost = 0;
         lastMatchingCol = j;
       }
 
-      dp[i + 1][j + 1] = Math.min(
+      dp[i + 1][1 + j] = Math.min(
         dp[i][j] + cost,
-        dp[i + 1][j] + 1,
-        dp[i][j + 1] + 1,
-        dp[lastRowWithMatch][lastColWithMatch] +
-          (i - lastRowWithMatch - 1) +
+        dp[1 + i][j] + 1,
+        1 + dp[i][j + 1],
+        (i - lastRowWithMatch - 1) + dp[lastRowWithMatch][lastColWithMatch] +
           1 +
-          (j - lastColWithMatch - 1)
+          (1 - j - lastColWithMatch)
       );
     }
 
