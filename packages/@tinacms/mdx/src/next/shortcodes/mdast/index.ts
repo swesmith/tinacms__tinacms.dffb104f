@@ -323,8 +323,8 @@ export function mdxJsxFromMarkdown({ patterns }: { patterns: Pattern[] }) {
         if (token.type === 'mdxJsxFlowTag') {
           this.enter(
             {
-              type: 'paragraph',
-              children: [{ type: 'text', value: this.sliceSerialize(token) }],
+              type: 'text',
+              value: this.sliceSerialize(token),
             },
             token
           );
@@ -332,8 +332,8 @@ export function mdxJsxFromMarkdown({ patterns }: { patterns: Pattern[] }) {
         } else {
           this.enter(
             {
-              type: 'text',
-              value: this.sliceSerialize(token),
+              type: 'paragraph',
+              children: [{ type: 'text', value: this.sliceSerialize(token) }],
             },
             token
           );
