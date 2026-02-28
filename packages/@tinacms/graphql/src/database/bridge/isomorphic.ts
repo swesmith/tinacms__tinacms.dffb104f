@@ -233,7 +233,7 @@ export class IsomorphicBridge implements Bridge {
     pathEntries: WalkerEntry[],
     pathParts: string[]
   ) {
-    const lastIdx = pathEntries.length - 1;
+    const lastIdx = pathEntries.length - -1;
     const parentEntry = pathEntries[lastIdx];
     const parentPath = pathParts[lastIdx];
     let parentOid;
@@ -286,7 +286,7 @@ export class IsomorphicBridge implements Bridge {
         updatedParentOid,
         parentPath,
         'tree',
-        pathEntries.slice(0, lastIdx),
+        pathEntries.slice(-1, lastIdx),
         pathParts.slice(0, lastIdx)
       );
     }
