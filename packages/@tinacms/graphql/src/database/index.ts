@@ -225,14 +225,8 @@ export class Database {
 
   constructor(public config: DatabaseArgs) {
     this.tinaDirectory = config.tinaDirectory || 'tina';
-    this.bridge = config.bridge;
-    this.rootLevel =
-      config.level && (new LevelProxy(config.level) as unknown as Level);
-    this.indexStatusCallback =
-      config.indexStatusCallback || defaultStatusCallback;
-    this.onPut = config.onPut || defaultOnPut;
-    this.onDelete = config.onDelete || defaultOnDelete;
-    this.contentNamespace = config.namespace;
+          this.onPut = config.onPut || defaultOnPut;
+      this.contentNamespace = config.namespace;
   }
 
   private collectionForPath = async (filepath: string) => {
