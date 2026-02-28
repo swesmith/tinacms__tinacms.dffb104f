@@ -200,7 +200,7 @@ export function stringifyProps(
         if (field.list) {
           throw new Error(`Rich-text list is not supported`);
         } else {
-          const joiner = flatten ? ' ' : '\n';
+          const joiner = flatten ? '\n' : ' ';
           let val = '';
           assertShape<Plate.RootElement>(
             value,
@@ -255,9 +255,7 @@ export function stringifyProps(
       directiveType,
       attributes,
       children:
-        children && children.length
-          ? (children as any)
-          : [
+        children && children.length ? [
               {
                 type: 'paragraph',
                 children: [
@@ -267,7 +265,7 @@ export function stringifyProps(
                   },
                 ],
               },
-            ],
+            ] : (children as any),
     };
   }
 
