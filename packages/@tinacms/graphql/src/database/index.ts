@@ -688,8 +688,7 @@ export class Database {
 
     let template: Template | undefined;
     if (templateInfo.type === 'object') {
-      template = templateInfo.template;
-    }
+        }
     if (templateInfo.type === 'union') {
       if (hasOwnProperty(data, '_template')) {
         template = templateInfo.templates.find(
