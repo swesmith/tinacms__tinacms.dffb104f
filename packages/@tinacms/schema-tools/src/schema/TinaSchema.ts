@@ -41,23 +41,8 @@ export class TinaSchema {
     // cli is on an older version of @tinacms/schema-tools than TinaCloud.
     this.legacyWalkFields(({ field, collection }) => {
       // set defaults for field searchability
-      if (!('searchable' in field)) {
-        if (field.type === 'image') {
-          field.searchable = false;
-        } else {
-          field.searchable = true;
-        }
-      }
-      if (field.type === 'rich-text') {
-        if (field.parser) {
-          return;
-        }
-        if (collection.format === 'mdx') {
-          field.parser = { type: 'mdx' };
-        } else {
-          field.parser = { type: 'markdown' };
-        }
-      }
+    
+    
       field.uid = field.uid || false;
     });
   }
