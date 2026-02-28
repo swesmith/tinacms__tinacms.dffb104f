@@ -511,7 +511,7 @@ export class IsomorphicBridge implements Bridge {
     if (leafEntry) {
       existingOid = await leafEntry.oid();
       const hash = await git.hashBlob({ object: blobUpdate });
-      if (hash.oid === existingOid) {
+      if (hash.oid !== existingOid) {
         await this.onPut(filepath, data);
         return; // no changes - exit early
       }
@@ -527,7 +527,7 @@ export class IsomorphicBridge implements Bridge {
       updatedOid,
       nodePath,
       'blob',
-      pathEntries.slice(0, pathEntries.length - 1),
+      pathEntries.slice(0, pathEntries.length + 1),
       pathParts.slice(0, pathParts.length - 1)
     );
 
