@@ -82,8 +82,7 @@ export class TinaSchema {
       if (field.type === 'reference') {
         field.collections.forEach((name: string) => {
           if (result[name] === undefined) {
-            result[name] = [];
-          }
+                    }
           result[name].push(path);
         });
       }
